@@ -1,0 +1,33 @@
+{% extends 'store/base.html' %}
+{% block title %}Order Placed — My Store{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+  <div style="font-size:4rem;">🎉</div>
+  <h2 class="fw-bold mt-3">Order Placed Successfully!</h2>
+  <p class="text-muted">Order #{{ order.id }} has been placed. We'll deliver it soon.</p>
+
+  <div class="card border-0 shadow-sm mx-auto mt-4" style="max-width:500px;">
+    <div class="card-body text-start">
+      <h6 class="fw-bold">Order Summary</h6>
+      {% for item in order.items.all %}
+      <div class="d-flex justify-content-between py-2 border-bottom">
+        <span>{{ item.product.name }} × {{ item.quantity }}</span>
+        <span>₹{{ item.get_subtotal }}</span>
+      </div>
+      {% endfor %}
+      <div class="d-flex justify-content-between fw-bold mt-2">
+        <span>Total Paid</span>
+        <span class="text-primary">₹{{ order.total_price }}</span>
+      </div>
+      <hr>
+      <small class="text-muted">Delivering to: {{ order.address }}</small>
+    </div>
+  </div>
+
+  <div class="mt-4 d-flex gap-3 justify-content-center">
+    <a href="/orders/" class="btn btn-outline-primary">My Orders</a>
+    <a href="/" class="btn btn-primary">Continue Shopping</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'store/base.html' %}
+{% block title %}{{ product.name }} — My Store{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">Products</a></li>
+    <li class="breadcrumb-item active">{{ product.name }}</li>
+  </ol>
+</nav>
+
+<div class="row g-5">
+  <div class="col-md-5">
+    {% if product.image %}
+      <img src="{{ product.image.url }}" class="img-fluid rounded shadow" alt="{{ product.name }}">
+    {% else %}
+      <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded" style="height:350px;font-size:5rem;">📦</div>
+    {% endif %}
+  </div>
+  <div class="col-md-7">
+    <h1 class="fw-bold">{{ product.name }}</h1>
+    <p class="price-tag fs-2 my-3">₹{{ product.price }}</p>
+    <p class="text-muted">{{ product.description }}</p>
+    <p class="text-success fw-semibold">✔ {{ product.stock }} in stock</p>
+
+    <hr>
+
+    {% if user.is_authenticated %}
+      <a href="/cart/add/{{ product.pk }}/" class="btn btn-primary btn-lg px-5">
+        🛒 Add to Cart
+      </a>
+      <a href="/cart/" class="btn btn-outline-secondary btn-lg ms-2">View Cart</a>
+    {% else %}
+      <a href="/login/?next=/product/{{ product.pk }}/" class="btn btn-primary btn-lg px-5">
+        Login to Buy
+      </a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

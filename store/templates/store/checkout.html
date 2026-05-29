@@ -1,0 +1,53 @@
+{% extends 'store/base.html' %}
+{% block title %}Checkout — My Store{% endblock %}
+
+{% block content %}
+<h2 class="fw-bold mb-4">💳 Checkout</h2>
+
+<div class="row">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="fw-bold mb-3">Delivery Details</h5>
+        <form method="POST">
+          {% csrf_token %}
+          {% for field in form %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+              <div class="text-danger small mt-1">{{ field.errors }}</div>
+            {% endif %}
+          </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary btn-lg w-100 mt-2">
+            ✅ Place Order — ₹{{ cart.get_total }}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-bold mb-3">Order Review</h5>
+        {% for item in items %}
+        <div class="d-flex justify-content-between py-2 {% if not forloop.last %}border-bottom{% endif %}">
+          <div>
+            <span class="fw-semibold">{{ item.product.name }}</span>
+            <small class="text-muted d-block">Qty: {{ item.quantity }}</small>
+          </div>
+          <span class="fw-bold">₹{{ item.get_subtotal }}</span>
+        </div>
+        {% endfor %}
+        <hr>
+        <div class="d-flex justify-content-between fw-bold fs-5">
+          <span>Total</span>
+          <span class="text-primary">₹{{ cart.get_total }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
